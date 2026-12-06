@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RepoToastProvider } from '@repo/components';
+import { RepoButton, RepoToastProvider } from '@repo/components';
 
 defineOptions({ name: 'RepoToastPromiseExample' });
 
@@ -20,8 +20,9 @@ function upload(): Promise<{ file: string }> {
           <small>1.8 MB · 等待上传</small>
         </div>
       </div>
-      <button
-        type="button"
+      <RepoButton
+        variant="solid"
+        tone="primary"
         @click="
           toast.promise(upload(), {
             loading: {
@@ -42,7 +43,7 @@ function upload(): Promise<{ file: string }> {
         "
       >
         开始上传
-      </button>
+      </RepoButton>
     </div>
   </RepoToastProvider>
 </template>
@@ -102,15 +103,8 @@ function upload(): Promise<{ file: string }> {
   font-size: 10px;
 }
 
-.upload-card > button {
+.upload-card > .repo-button {
   flex: 0 0 auto;
-  padding: 8px 12px;
-  border: 1px solid var(--color-primary-hover);
-  border-radius: 5px;
-  background: var(--color-primary-hover);
-  color: var(--color-on-primary);
-  font-size: 12px;
-  cursor: pointer;
 }
 
 @media (max-width: 520px) {

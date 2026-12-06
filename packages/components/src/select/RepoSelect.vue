@@ -53,6 +53,8 @@ const props = withDefaults(
     dir?: 'ltr' | 'rtl';
     /** 字段标识。 */
     id?: string;
+    /** 无可见标签时的无障碍名称。 */
+    ariaLabel?: string;
   }>(),
   {
     modelValue: undefined,
@@ -68,6 +70,7 @@ const props = withDefaults(
     position: 'popper',
     dir: undefined,
     id: undefined,
+    ariaLabel: '选择选项',
   },
 );
 
@@ -106,12 +109,11 @@ function updateModelValue(value: unknown): void {
 </script>
 
 <template>
-  <div class="repo-select-field">
+  <div v-bind="attrs" class="repo-select-field">
     <label v-if="props.label" :id="labelId" class="repo-select__label" :for="fieldId">
       {{ props.label }}
     </label>
     <SelectRoot
-      v-bind="attrs"
       :model-value="props.modelValue"
       :default-value="props.defaultValue"
       :multiple="props.multiple"
@@ -127,7 +129,7 @@ function updateModelValue(value: unknown): void {
       <SelectTrigger
         :id="fieldId"
         class="repo-select__trigger"
-        :aria-label="props.label ? undefined : '选择选项'"
+        :aria-label="props.label ? undefined : props.ariaLabel"
         :aria-labelledby="props.label ? labelId : undefined"
       >
         <SelectValue class="repo-select__value" :placeholder="props.placeholder" />

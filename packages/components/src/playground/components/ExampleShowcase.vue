@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onUnmounted, ref } from 'vue';
 
+import { RepoButton } from '@repo/components';
 import type { PlaygroundExample } from '../types';
 
 defineProps<{
@@ -55,25 +56,22 @@ async function copySource(source: string): Promise<void> {
       </span>
       <div class="example-actions">
         <span v-if="copyStatus" class="copy-status" role="status">{{ copyStatus }}</span>
-        <button
-          type="button"
-          class="code-toggle"
+        <RepoButton
+          variant="ghost"
+          size="sm"
           :aria-expanded="codeVisible"
           @click="codeVisible = !codeVisible"
         >
-          <svg viewBox="0 0 16 16" aria-hidden="true">
-            <path d="m5.5 4-4 4 4 4M10.5 4l4 4-4 4M9 2l-2 12" />
-          </svg>
+          <template #leading>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m5.5 4-4 4 4 4M10.5 4l4 4-4 4M9 2l-2 12" />
+            </svg>
+          </template>
           {{ codeVisible ? '收起代码' : '查看代码' }}
-        </button>
-        <button
-          v-if="codeVisible"
-          type="button"
-          class="copy-button"
-          @click="copySource(example.source)"
-        >
+        </RepoButton>
+        <RepoButton v-if="codeVisible" variant="ghost" size="sm" @click="copySource(example.source)">
           复制
-        </button>
+        </RepoButton>
       </div>
     </footer>
 
@@ -163,27 +161,7 @@ async function copySource(source: string): Promise<void> {
   background: var(--color-primary);
 }
 
-.code-toggle,
-.copy-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 8px;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--color-text-secondary);
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.code-toggle:hover,
-.copy-button:hover {
-  color: var(--color-primary-hover);
-  background: var(--color-primary-soft);
-}
-
-.code-toggle svg {
+.example-actions svg {
   width: 14px;
   height: 14px;
   fill: none;

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { WindowPane } from '@repo/components';
+import { RepoButton, WindowPane } from '@repo/components';
 import { ref } from 'vue';
 
 defineOptions({ name: 'WindowPaneBasicExample' });
@@ -21,9 +21,9 @@ const visible = ref(true);
         <p>尝试拖动标题栏，或者从窗口边缘和右下角调整尺寸。</p>
       </div>
     </WindowPane>
-    <button v-else class="restore-button" type="button" @click="visible = true">
+    <RepoButton v-else class="restore-button" tone="primary" @click="visible = true">
       重新打开窗口
-    </button>
+    </RepoButton>
   </div>
 </template>
 
@@ -67,11 +67,5 @@ const visible = ref(true);
 
 .restore-button {
   margin: 16px;
-  padding: 8px 12px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 4px;
-  background: var(--color-surface);
-  color: var(--color-primary-hover);
-  cursor: pointer;
 }
 </style>

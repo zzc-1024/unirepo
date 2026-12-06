@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RepoToastProvider } from '@repo/components';
+import { RepoButton, RepoToastProvider } from '@repo/components';
 import { ref } from 'vue';
 
 defineOptions({ name: 'RepoToastManagerExample' });
@@ -16,8 +16,9 @@ const actionStatus = ref('尚未执行撤销');
         <p>通知会暂停于悬停、焦点和窗口失焦，可使用 F8 快速聚焦通知区。</p>
       </div>
       <div class="toast-actions">
-        <button
-          type="button"
+        <RepoButton
+          variant="solid"
+          tone="primary"
           @click="
             toast.add({
               title: '部署已完成',
@@ -27,9 +28,8 @@ const actionStatus = ref('尚未执行撤销');
           "
         >
           成功通知
-        </button>
-        <button
-          type="button"
+        </RepoButton>
+        <RepoButton
           @click="
             toast.add({
               title: '更改已保存',
@@ -43,10 +43,9 @@ const actionStatus = ref('尚未执行撤销');
           "
         >
           带操作通知
-        </button>
-        <button
-          type="button"
-          class="toast-actions__danger"
+        </RepoButton>
+        <RepoButton
+          tone="danger"
           @click="
             toast.add({
               title: '同步失败',
@@ -57,7 +56,7 @@ const actionStatus = ref('尚未执行撤销');
           "
         >
           错误通知
-        </button>
+        </RepoButton>
       </div>
       <output>{{ actionStatus }}</output>
     </div>
@@ -104,32 +103,6 @@ const actionStatus = ref('尚未执行撤销');
   display: flex;
   flex-wrap: wrap;
   gap: 9px;
-}
-
-.toast-actions button {
-  padding: 8px 12px;
-  border: 1px solid var(--color-primary-hover);
-  border-radius: 5px;
-  background: var(--color-primary-hover);
-  color: var(--color-on-primary);
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.toast-actions button:nth-child(2) {
-  border-color: var(--color-border-strong);
-  background: var(--color-surface);
-  color: var(--color-text-secondary);
-}
-
-.toast-actions .toast-actions__danger {
-  border-color: var(--color-error-border);
-  background: var(--color-surface);
-  color: var(--color-error);
-}
-
-.toast-actions button:hover {
-  filter: brightness(0.96);
 }
 
 .toast-stage output {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RepoSplitter, RepoSplitterHandle, RepoSplitterPanel } from '@repo/components';
+import { RepoButton, RepoSplitter, RepoSplitterHandle, RepoSplitterPanel } from '@repo/components';
 import { ref } from 'vue';
 
 defineOptions({ name: 'RepoSplitterWorkspaceExample' });
@@ -18,7 +18,7 @@ const layout = ref<number[]>([28, 72]);
       <RepoSplitterPanel class="explorer-panel" :default-size="28" :min-size="18" :max-size="42">
         <div class="panel-heading">
           <span>EXPLORER</span>
-          <button type="button" aria-label="新建文件">+</button>
+          <RepoButton variant="ghost" size="icon" aria-label="新建文件">+</RepoButton>
         </div>
         <ul class="file-tree">
           <li class="file-tree__folder">src</li>
@@ -79,21 +79,6 @@ const layout = ref<number[]>([28, 72]);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.08em;
-}
-
-.panel-heading button {
-  width: 24px;
-  height: 24px;
-  border: 0;
-  border-radius: 3px;
-  background: transparent;
-  color: var(--color-text-secondary);
-  cursor: pointer;
-}
-
-.panel-heading button:hover {
-  background: var(--color-control-hover);
-  color: var(--color-text-primary);
 }
 
 .file-tree {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RepoTagGroup, type RepoTagGroupItem } from '@repo/components';
+import { RepoButton, RepoTagGroup, type RepoTagGroupItem } from '@repo/components';
 import { ref } from 'vue';
 
 defineOptions({ name: 'RepoTagGroupFiltersExample' });
@@ -34,7 +34,7 @@ function resetTags(): void {
         <span>ACTIVE FILTERS</span>
         <h4>任务筛选</h4>
       </div>
-      <button type="button" @click="resetTags">重置标签</button>
+      <RepoButton size="sm" @click="resetTags">重置标签</RepoButton>
     </div>
     <RepoTagGroup
       v-model="selected"
@@ -78,16 +78,6 @@ function resetTags(): void {
   margin: 5px 0 0;
   color: var(--color-text-primary);
   font-size: 16px;
-}
-
-.filter-heading button {
-  padding: 6px 9px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 4px;
-  background: var(--color-surface);
-  color: var(--color-text-secondary);
-  font-size: 11px;
-  cursor: pointer;
 }
 
 .filter-stage p {
