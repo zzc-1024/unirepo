@@ -19,6 +19,18 @@ const overview: DocsPage = {
 
 const components: DocsPage[] = [
   {
+    id: 'repo-button',
+    title: 'RepoButton 按钮',
+    summary: '语义颜色、主题化变体与操作状态',
+    component: loadPage('./pages/RepoButtonPage.vue'),
+  },
+  {
+    id: 'repo-input',
+    title: 'RepoInput 输入框',
+    summary: '主题化标签、说明、图标与聚焦状态',
+    component: loadPage('./pages/RepoInputPage.vue'),
+  },
+  {
     id: 'chat-panel',
     title: 'ChatPanel 聊天面板',
     summary: '消息列表、输入框和流式交互',

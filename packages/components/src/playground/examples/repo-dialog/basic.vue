@@ -1,7 +1,16 @@
 <script setup lang="ts">
-import { RepoDialog } from '@repo/components';
+import { RepoButton, RepoDialog, RepoInput, RepoSelect } from '@repo/components';
+import { ref } from 'vue';
 
 defineOptions({ name: 'RepoDialogBasicExample' });
+
+const email = ref('member@example.com');
+const role = ref('editor');
+const roles = [
+  { value: 'editor', label: '编辑者' },
+  { value: 'viewer', label: '浏览者' },
+  { value: 'admin', label: '管理员' },
+];
 </script>
 
 <template>
@@ -14,12 +23,14 @@ defineOptions({ name: 'RepoDialogBasicExample' });
 
     <RepoDialog title="邀请团队成员" description="邀请发送后，成员将通过邮件加入当前工作区。">
       <template #trigger>
-        <button class="button button--primary" type="button">
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M10 4v12M4 10h12" />
-          </svg>
+        <RepoButton variant="solid" tone="primary">
+          <template #leading>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M10 4v12M4 10h12" />
+            </svg>
+          </template>
           邀请成员
-        </button>
+        </RepoButton>
       </template>
 
       <template #icon>
@@ -31,21 +42,18 @@ defineOptions({ name: 'RepoDialogBasicExample' });
       </template>
 
       <div class="invite-form">
-        <label class="field-label" for="invite-email">成员邮箱</label>
-        <input id="invite-email" class="field-input" type="email" value="member@example.com" />
-        <p class="field-hint">可输入企业邮箱或常用协作邮箱。</p>
-
-        <label class="field-label field-label--role" for="invite-role">工作区角色</label>
-        <select id="invite-role" class="field-input">
-          <option>编辑者</option>
-          <option>浏览者</option>
-          <option>管理员</option>
-        </select>
+        <RepoInput
+          v-model="email"
+          label="成员邮箱"
+          type="email"
+          description="可输入企业邮箱或常用协作邮箱。"
+        />
+        <RepoSelect v-model="role" class="field-role" label="工作区角色" :items="roles" />
       </div>
 
       <template #footer="{ close }">
-        <button class="button button--secondary" type="button" @click="close">取消</button>
-        <button class="button button--primary" type="button" @click="close">发送邀请</button>
+        <RepoButton @click="close">取消</RepoButton>
+        <RepoButton variant="solid" tone="primary" @click="close">发送邀请</RepoButton>
       </template>
     </RepoDialog>
   </div>
@@ -94,27 +102,7 @@ defineOptions({ name: 'RepoDialogBasicExample' });
   line-height: 1.7;
 }
 
-.button {
-  display: inline-flex;
-  min-height: 36px;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 8px 13px;
-  border: 1px solid transparent;
-  border-radius: 5px;
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    border-color 120ms ease,
-    background-color 120ms ease,
-    color 120ms ease,
-    box-shadow 120ms ease;
-}
-
-.button svg {
+.dialog-stage svg {
   width: 15px;
   height: 15px;
   fill: none;
@@ -123,74 +111,12 @@ defineOptions({ name: 'RepoDialogBasicExample' });
   stroke-width: 1.6;
 }
 
-.button:focus-visible,
-.field-input:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-}
-
-.button--primary {
-  border-color: var(--color-primary-hover);
-  background: var(--color-primary-hover);
-  color: var(--color-on-primary);
-}
-
-.button--primary:hover {
-  border-color: var(--color-primary-hover);
-  background: var(--color-primary-hover);
-}
-
-.button--secondary {
-  border-color: var(--color-border-strong);
-  background: var(--color-surface);
-  color: var(--color-text-secondary);
-}
-
-.button--secondary:hover {
-  border-color: var(--color-border-strong);
-  background: var(--color-surface-muted);
-  color: var(--color-text-primary);
-}
-
 .invite-form {
   display: grid;
 }
 
-.field-label {
-  margin-bottom: 7px;
-  color: var(--color-text-primary);
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.field-label--role {
+.field-role {
   margin-top: 18px;
-}
-
-.field-input {
-  width: 100%;
-  min-height: 38px;
-  padding: 8px 10px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 5px;
-  outline: 0;
-  background: var(--color-surface);
-  color: var(--color-text-primary);
-  font-size: 13px;
-  transition:
-    border-color 120ms ease,
-    box-shadow 120ms ease;
-}
-
-.field-input:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-border);
-}
-
-.field-hint {
-  margin: 6px 0 0;
-  color: var(--color-text-muted);
-  font-size: 12px;
 }
 
 @media (max-width: 640px) {

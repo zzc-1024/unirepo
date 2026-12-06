@@ -1,4 +1,6 @@
 export { default as ChatPanel } from './chat/ChatPanel.vue';
+export { default as RepoButton } from './button/RepoButton.vue';
+export { default as RepoInput } from './input/RepoInput.vue';
 export { default as WindowPane } from './window/WindowPane.vue';
 export { default as DesktopView } from './desktop/DesktopView.vue';
 export { default as RepoDialog } from './dialog/RepoDialog.vue';

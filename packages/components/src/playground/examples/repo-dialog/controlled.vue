@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RepoDialog } from '@repo/components';
+import { RepoButton, RepoCheckbox, RepoDialog } from '@repo/components';
 import { ref } from 'vue';
 
 defineOptions({ name: 'RepoDialogControlledExample' });
@@ -37,9 +37,9 @@ function archiveProject(): void {
       tone="danger"
     >
       <template #trigger>
-        <button class="button button--danger-outline" type="button" :disabled="archived">
+        <RepoButton tone="danger" :disabled="archived">
           {{ archived ? '项目已归档' : '归档项目' }}
-        </button>
+        </RepoButton>
       </template>
 
       <template #icon>
@@ -51,22 +51,19 @@ function archiveProject(): void {
 
       <div class="confirm-content">
         <p>此操作不会删除项目或历史数据，你随时可以在归档列表中恢复。</p>
-        <label class="confirm-check">
-          <input v-model="confirmed" type="checkbox" />
-          <span>我已了解归档后项目将暂停写入</span>
-        </label>
+        <RepoCheckbox
+          v-model="confirmed"
+          class="confirm-check"
+          label="我已了解归档后项目将暂停写入"
+          size="sm"
+        />
       </div>
 
       <template #footer="{ close }">
-        <button class="button button--secondary" type="button" @click="close">取消</button>
-        <button
-          class="button button--danger"
-          type="button"
-          :disabled="!confirmed"
-          @click="archiveProject"
-        >
+        <RepoButton @click="close">取消</RepoButton>
+        <RepoButton variant="solid" tone="danger" :disabled="!confirmed" @click="archiveProject">
           确认归档
-        </button>
+        </RepoButton>
       </template>
     </RepoDialog>
   </div>
@@ -144,68 +141,6 @@ function archiveProject(): void {
   color: var(--color-text-muted);
 }
 
-.button {
-  display: inline-flex;
-  min-height: 36px;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 13px;
-  border: 1px solid transparent;
-  border-radius: 5px;
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    border-color 120ms ease,
-    background-color 120ms ease,
-    color 120ms ease;
-}
-
-.button:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-}
-
-.button:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-.button--secondary {
-  border-color: var(--color-border-strong);
-  background: var(--color-surface);
-  color: var(--color-text-secondary);
-}
-
-.button--secondary:hover {
-  border-color: var(--color-border-strong);
-  background: var(--color-surface-muted);
-  color: var(--color-text-primary);
-}
-
-.button--danger-outline {
-  border-color: var(--color-error-border);
-  background: var(--color-surface);
-  color: var(--color-error);
-}
-
-.button--danger-outline:not(:disabled):hover {
-  border-color: var(--color-error);
-  background: var(--color-error-soft);
-}
-
-.button--danger {
-  border-color: var(--color-error);
-  background: var(--color-error);
-  color: var(--color-on-error);
-}
-
-.button--danger:not(:disabled):hover {
-  border-color: var(--color-error-hover);
-  background: var(--color-error-hover);
-}
-
 .confirm-content p {
   margin: 0;
   color: var(--color-text-secondary);
@@ -214,9 +149,6 @@ function archiveProject(): void {
 }
 
 .confirm-check {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
   margin-top: 20px;
   padding: 12px;
   border: 1px solid var(--color-border);
@@ -225,14 +157,6 @@ function archiveProject(): void {
   color: var(--color-text-primary);
   font-size: 12px;
   line-height: 1.5;
-  cursor: pointer;
-}
-
-.confirm-check input {
-  width: 15px;
-  height: 15px;
-  margin-top: 1px;
-  accent-color: var(--color-error);
 }
 
 @media (max-width: 640px) {

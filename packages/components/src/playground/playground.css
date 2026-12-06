@@ -84,45 +84,16 @@ input:focus-visible {
 }
 
 .search-box {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   width: 240px;
-  height: 34px;
-  padding: 0 9px;
-  border: 1px solid var(--color-border);
-  border-radius: 5px;
-  background: var(--color-surface-muted);
-  color: var(--color-text-muted);
 }
 
-.search-box:focus-within {
-  border-color: var(--color-primary-border);
-  background: var(--color-surface);
-}
-
-.search-box svg {
+.search-box .repo-input__leading svg {
   width: 15px;
   height: 15px;
-  flex: 0 0 auto;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
   stroke-width: 1.6;
-}
-
-.search-box input {
-  width: 100%;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: var(--color-text-primary);
-  font-size: 12px;
-}
-
-.search-box input::placeholder {
-  color: var(--color-text-muted);
 }
 
 .search-box kbd {
@@ -133,6 +104,16 @@ input:focus-visible {
   color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: 10px;
+}
+
+.theme-select {
+  width: 132px;
+  margin-left: 12px;
+}
+
+.theme-select .repo-select__trigger {
+  min-height: 34px;
+  font-size: 12px;
 }
 
 .source-link {
@@ -161,15 +142,7 @@ input:focus-visible {
 
 .mobile-menu-button {
   display: none;
-  width: 32px;
-  height: 32px;
   margin-right: 10px;
-  place-items: center;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--color-text-secondary);
-  cursor: pointer;
 }
 
 .mobile-menu-button svg {
@@ -358,7 +331,7 @@ input:focus-visible {
   }
 
   .mobile-menu-button {
-    display: grid;
+    display: inline-flex;
   }
 
   .brand-section,
@@ -370,6 +343,11 @@ input:focus-visible {
 
   .search-box {
     width: min(42vw, 200px);
+    margin-left: 8px;
+  }
+
+  .theme-select {
+    width: 112px;
     margin-left: 8px;
   }
 

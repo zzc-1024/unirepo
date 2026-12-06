@@ -1,13 +1,20 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, useTemplateRef } from 'vue';
 
-import { RepoListbox } from '@repo/components';
+import { RepoButton, RepoInput, RepoListbox, RepoSelect } from '@repo/components';
+import { useTheme, type Theme } from '@repo/composables';
+import { THEMES } from '@repo/styles/themes';
 import { docsPages, pageGroups } from './playground/registry';
 
 const activePageId = ref(readHash());
 const searchQuery = ref('');
 const mobileNavigationOpen = ref(false);
-const searchInput = useTemplateRef<HTMLInputElement>('searchInput');
+const searchInput = useTemplateRef<{ focus: (options?: FocusOptions) => void }>('searchInput');
+const { theme, changeTheme } = useTheme();
+const themeItems = [
+  { value: 'system' as const, label: '跟随系统' },
+  ...THEMES.map(({ id, label }) => ({ value: id, label: label.zh_CN })),
+];
 
 const visibleGroups = computed(() => {
   const query = searchQuery.value.trim().toLocaleLowerCase();
@@ -55,6 +62,17 @@ function navigateTo(pageId: string): void {
   window.location.hash = pageId;
 }
 
+function selectTheme(value: Theme | Theme[] | undefined): void {
+  if (
+    value === undefined ||
+    Array.isArray(value) ||
+    (value !== 'system' && !THEMES.some(({ id }) => id === value))
+  ) {
+    return;
+  }
+  changeTheme(value);
+}
+
 function focusSearchOnSlash(event: KeyboardEvent): void {
   const target = event.target;
   if (
@@ -81,9 +99,10 @@ onUnmounted(() => {
 <template>
   <div class="playground-shell">
     <header class="topbar">
-      <button
+      <RepoButton
         class="mobile-menu-button"
-        type="button"
+        variant="ghost"
+        size="icon"
         :aria-label="mobileNavigationOpen ? '关闭导航' : '打开导航'"
         :aria-expanded="mobileNavigationOpen"
         @click="mobileNavigationOpen = !mobileNavigationOpen"
@@ -91,7 +110,7 @@ onUnmounted(() => {
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 6h16M4 12h16M4 18h16" />
         </svg>
-      </button>
+      </RepoButton>
       <a class="brand" href="#overview" @click="navigateTo('overview')">
         <span class="brand-mark" aria-hidden="true">R</span>
         <span class="brand-name">Repo UI</span>
@@ -99,20 +118,30 @@ onUnmounted(() => {
         <span class="brand-section">组件文档</span>
       </a>
       <div class="topbar-spacer"></div>
-      <label class="search-box">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="10.8" cy="10.8" r="6.8" />
-          <path d="m16 16 4.2 4.2" />
-        </svg>
-        <input
-          ref="searchInput"
-          v-model="searchQuery"
-          type="search"
-          placeholder="搜索组件"
-          aria-label="搜索组件"
-        />
-        <kbd>/</kbd>
-      </label>
+      <RepoInput
+        ref="searchInput"
+        v-model="searchQuery"
+        class="search-box"
+        type="search"
+        compact
+        placeholder="搜索组件"
+        aria-label="搜索组件"
+      >
+        <template #leading>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8" />
+            <path d="m16 16 4.2 4.2" />
+          </svg>
+        </template>
+        <template #trailing><kbd>/</kbd></template>
+      </RepoInput>
+      <RepoSelect
+        class="theme-select"
+        :items="themeItems"
+        :model-value="theme"
+        aria-label="展示主题"
+        @update:model-value="selectTheme"
+      />
       <a
         class="source-link"
         href="https://github.com/zzc-1024/unirepo"

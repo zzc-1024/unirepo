@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RepoSplitter, RepoSplitterHandle, RepoSplitterPanel } from '@repo/components';
+import { RepoButton, RepoSplitter, RepoSplitterHandle, RepoSplitterPanel } from '@repo/components';
 
 defineOptions({ name: 'RepoSplitterCollapsibleExample' });
 </script>
@@ -35,9 +35,9 @@ defineOptions({ name: 'RepoSplitterCollapsibleExample' });
         <template #default="{ isCollapsed, collapse, expand }">
           <div class="checks-heading">
             <span>检查结果</span>
-            <button type="button" @click="isCollapsed ? expand() : collapse()">
+            <RepoButton size="sm" @click="isCollapsed ? expand() : collapse()">
               {{ isCollapsed ? '展开面板' : '折叠面板' }}
-            </button>
+            </RepoButton>
           </div>
           <div v-if="!isCollapsed" class="checks-body">
             <span class="check-pass">✓</span>
@@ -133,16 +133,6 @@ defineOptions({ name: 'RepoSplitterCollapsibleExample' });
   color: var(--color-text-primary);
   font-size: 12px;
   font-weight: 600;
-}
-
-.checks-heading button {
-  padding: 4px 7px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 3px;
-  background: var(--color-surface);
-  color: var(--color-text-secondary);
-  font-size: 10px;
-  cursor: pointer;
 }
 
 .checks-body {

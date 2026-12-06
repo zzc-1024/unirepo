@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { WindowPane } from '@repo/components';
+import { RepoButton, WindowPane } from '@repo/components';
 import { ref } from 'vue';
 
 const visible = ref(true);
@@ -27,9 +27,9 @@ const visible = ref(true);
         <p>通过 icon 插槽提供自定义图标；窗口控制按钮仍由组件负责。</p>
       </div>
     </WindowPane>
-    <button v-else class="restore-button" type="button" @click="visible = true">
+    <RepoButton v-else class="restore-button" tone="primary" @click="visible = true">
       重新打开窗口
-    </button>
+    </RepoButton>
     <span class="window-state">{{ visible ? '窗口就绪' : '窗口已关闭' }}</span>
   </div>
 </template>
@@ -88,11 +88,5 @@ const visible = ref(true);
 
 .restore-button {
   margin: 16px;
-  padding: 8px 12px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 4px;
-  background: var(--color-surface);
-  color: var(--color-primary-hover);
-  cursor: pointer;
 }
 </style>

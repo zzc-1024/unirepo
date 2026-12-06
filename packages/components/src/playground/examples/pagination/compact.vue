@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RepoPagination } from '@repo/components';
+import { RepoButton, RepoCheckbox, RepoPagination } from '@repo/components';
 import { ref } from 'vue';
 
 defineOptions({ name: 'RepoPaginationCompactExample' });
@@ -17,13 +17,15 @@ const total = ref(258);
         <h4>操作日志</h4>
       </div>
       <div class="logs-controls">
-        <button class="filter-button" type="button" @click="total = total === 258 ? 36 : 258">
+        <RepoButton
+          variant="outline"
+          tone="primary"
+          size="sm"
+          @click="total = total === 258 ? 36 : 258"
+        >
           {{ total === 258 ? '筛选近 3 页' : '恢复全部日志' }}
-        </button>
-        <label class="loading-toggle">
-          <input v-model="disabled" type="checkbox" />
-          <span>模拟加载</span>
-        </label>
+        </RepoButton>
+        <RepoCheckbox v-model="disabled" label="模拟加载" size="sm" />
       </div>
     </div>
 
@@ -90,8 +92,7 @@ const total = ref(258);
   font-size: 15px;
 }
 
-.logs-controls,
-.loading-toggle {
+.logs-controls {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -99,31 +100,6 @@ const total = ref(258);
 
 .logs-controls {
   gap: 12px;
-}
-
-.filter-button {
-  padding: 5px 8px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 4px;
-  background: var(--color-surface);
-  color: var(--color-primary-hover);
-  font-size: 10px;
-  cursor: pointer;
-}
-
-.filter-button:hover {
-  border-color: var(--color-primary-border);
-  background: var(--color-primary-soft);
-}
-
-.loading-toggle {
-  color: var(--color-text-secondary);
-  font-size: 11px;
-  cursor: pointer;
-}
-
-.loading-toggle input {
-  accent-color: var(--color-primary);
 }
 
 .log-row {
