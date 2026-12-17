@@ -31,7 +31,7 @@ catalog:
   openai: ^7.15.0
 
   # 构建工具：Vite
-  vite: ^8.1.5
+  vite: ^8.2.6
   '@vitejs/plugin-vue': ^6.0.8
   vite-plugin-vue-devtools: ^8.1.5
 
